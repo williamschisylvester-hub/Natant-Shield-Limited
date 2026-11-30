@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administrator Portal | Natant Shield Limited</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+                <a href="../index.html">
+                    <img src="../Assets/logo.png" alt="Natant Shield Logo">
+                </a>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+
+                <div>
+                    <h3>Administrator</h3>
+                    <p>Platform Management</p>
+                </div>
+            </div>
+
+            <nav class="admin-navigation">
+
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="#dashboard" class="admin-nav-link active">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="#applications" class="admin-nav-link">
+                    <span>▤</span>
+                    Seller Applications
+                    <span class="nav-count" id="applicationCount">0</span>
+                </a>
+
+                <a href="#shops" class="admin-nav-link">
+                    <span>⌂</span>
+                    Registered Shops
+                </a>
+
+                <a href="#products" class="admin-nav-link">
+                    <span>▣</span>
+                    Products
+                </a>
+
+                <p class="nav-heading">MANAGEMENT</p>
+
+                <a href="#customers" class="admin-nav-link">
+                    <span>♙</span>
+                    Customers
+                </a>
+
+                <a href="#orders" class="admin-nav-link">
+                    <span>▧</span>
+                    Orders
+                </a>
+
+                <a href="#deliveries" class="admin-nav-link">
+                    <span>⇄</span>
+                    Deliveries
+                </a>
+
+                <p class="nav-heading">SYSTEM</p>
+
+                <a href="#reports" class="admin-nav-link">
+                    <span>▥</span>
+                    Reports
+                </a>
+
+                <a href="#settings" class="admin-nav-link">
+                    <span>⚙</span>
+                    Settings
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-bottom">
+                <a href="../index.html" class="admin-back-home">
+                    ← Back to Homepage
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <!-- HEADER -->
+            <header class="admin-header">
+
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p>Welcome to your Natant Shield control centre.</p>
+                </div>
+
+                <div class="admin-header-right">
+
+                    <button type="button" class="notification-button">
+                        ♧
+                        <span></span>
+                    </button>
+
+                    <div class="header-admin">
+                        <div class="admin-avatar">A</div>
+
+                        <div>
+                            <h4>Administrator</h4>
+                            <p>Platform Admin</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD -->
+            <section class="admin-section active" id="dashboard">
+
+                <div class="section-intro">
+                    <h2>Platform Overview</h2>
+                    <p>Monitor the activities of your marketplace.</p>
+                </div>
+
+                <div class="overview-cards">
+
+                    <div class="overview-card">
+                        <div class="overview-icon">♙</div>
+                        <p>Total Sellers</p>
+                        <h2 id="totalSellers">0</h2>
+                        <span>Registered sellers</span>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="overview-icon">⌂</div>
+                        <p>Registered Shops</p>
+                        <h2 id="totalShops">0</h2>
+                        <span>Shops on the platform</span>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="overview-icon">▣</div>
+                        <p>Total Products</p>
+                        <h2 id="totalProducts">0</h2>
+                        <span>Listed food products</span>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="overview-icon">▧</div>
+                        <p>Total Orders</p>
+                        <h2 id="totalOrders">0</h2>
+                        <span>Marketplace orders</span>
+                    </div>
+
+                </div>
+
+
+                <div class="admin-content-grid">
+
+                    <div class="admin-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Seller Applications</h3>
+                                <p>Applications awaiting administrator review.</p>
+                            </div>
+
+                            <a href="#applications">View all</a>
+                        </div>
+
+                        <div class="empty-state">
+                            <div class="empty-icon">▤</div>
+                            <h3>No applications yet</h3>
+                            <p>New seller applications will appear here.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="admin-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Platform Activity</h3>
+                                <p>Recent marketplace activities.</p>
+                            </div>
+                        </div>
+
+                        <div class="empty-state">
+                            <div class="empty-icon">◷</div>
+                            <h3>No activity recorded</h3>
+                            <p>Platform activities will appear here.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SELLER APPLICATIONS -->
+            <section class="admin-section" id="applications">
+
+                <div class="section-intro">
+                    <h2>Seller Applications</h2>
+                    <p>Review and manage applications submitted by sellers.</p>
+                </div>
+
+
+                <!-- APPLICATION SUMMARY -->
+                <div class="application-summary">
+
+                    <div class="application-summary-card">
+                        <span>Total Applications</span>
+                        <h3 id="totalApplications">0</h3>
+                    </div>
+
+                    <div class="application-summary-card">
+                        <span>Pending Review</span>
+                        <h3 id="pendingApplications">0</h3>
+                    </div>
+
+                    <div class="application-summary-card">
+                        <span>Approved</span>
+                        <h3 id="approvedApplications">0</h3>
+                    </div>
+
+                    <div class="application-summary-card">
+                        <span>Rejected</span>
+                        <h3 id="rejectedApplications">0</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- APPLICATION MANAGEMENT -->
+                <div class="admin-panel application-management">
+
+                    <div class="application-toolbar">
+
+                        <div>
+                            <h3>Application Records</h3>
+                            <p>Examine seller details before approving a shop.</p>
+                        </div>
+
+                        <div class="application-controls">
+
+                            <input
+                                type="search"
+                                id="applicationSearch"
+                                placeholder="Search seller or shop..."
+                                aria-label="Search applications"
+                            >
+
+                            <select id="applicationFilter" aria-label="Filter applications">
+                                <option value="all">All Applications</option>
+                                <option value="pending">Pending Review</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- APPLICATION TABLE -->
+                    <div class="application-table-container">
+
+                        <table class="application-table">
+
+                            <thead>
+                                <tr>
+                                    <th>SHOP / SELLER</th>
+                                    <th>LOCATION</th>
+                                    <th>DATE SUBMITTED</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="applicationTableBody">
+
+                                <tr>
+                                    <td colspan="5">
+                                        <div class="empty-state">
+                                            <div class="empty-icon">▤</div>
+                                            <h3>No applications available</h3>
+                                            <p>Seller applications will appear here when submitted through the registration system.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REGISTERED SHOPS -->
+            <section class="admin-section" id="shops">
+
+                <div class="section-intro">
+                    <h2>Registered Shops</h2>
+                    <p>Manage approved shops operating on Natant Shield.</p>
+                </div>
+
+                <!-- SHOP SUMMARY -->
+                <div class="application-summary">
+
+                    <div class="application-summary-card">
+                        <span>Total Registered Shops</span>
+                        <h3 id="registeredShopCount">0</h3>
+                    </div>
+
+                    <div class="application-summary-card">
+                        <span>Active Shops</span>
+                        <h3 id="activeShopCount">0</h3>
+                    </div>
+
+                    <div class="application-summary-card">
+                        <span>Suspended Shops</span>
+                        <h3 id="suspendedShopCount">0</h3>
+                    </div>
+
+                    <div class="application-summary-card">
+                        <span>Revoked Shops</span>
+                        <h3 id="revokedShopCount">0</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- REGISTERED SHOP MANAGEMENT -->
+                <div class="admin-panel application-management">
+
+                    <div class="application-toolbar">
+
+                        <div>
+                            <h3>Shop Records</h3>
+                            <p>Search and monitor every approved shop.</p>
+                        </div>
+
+                        <div class="application-controls">
+
+                            <input
+                                type="search"
+                                id="registeredShopSearch"
+                                placeholder="Search shop code, name or seller..."
+                                aria-label="Search registered shops"
+                            >
+
+                            <select
+                                id="registeredShopFilter"
+                                aria-label="Filter registered shops"
+                            >
+                                <option value="all">All Shop Statuses</option>
+                                <option value="active">Active</option>
+                                <option value="suspended">Suspended</option>
+                                <option value="revoked">Revoked</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REGISTERED SHOPS TABLE -->
+                    <div class="application-table-container">
+
+                        <table class="application-table">
+
+                            <thead>
+                                <tr>
+                                    <th>SHOP CODE</th>
+                                    <th>SHOP / SELLER</th>
+                                    <th>LOCATION</th>
+                                    <th>DATE APPROVED</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="registeredShopsTableBody">
+
+                                <tr>
+                                    <td colspan="6">
+                                        <div class="empty-state">
+                                            <div class="empty-icon">⌂</div>
+                                            <h3>No registered shops</h3>
+                                            <p>Approved shops will appear here after administrator approval.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PRODUCTS -->
+            <section class="admin-section" id="products">
+
+                <div class="section-intro">
+                    <h2>Product Management</h2>
+                    <p>Monitor products listed by approved sellers.</p>
+                </div>
+
+                <div class="admin-panel">
+
+                    <div class="empty-state">
+                        <div class="empty-icon">▣</div>
+                        <h3>No products available</h3>
+                        <p>Seller products will appear here.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CUSTOMERS -->
+            <section class="admin-section" id="customers">
+
+                <div class="section-intro">
+                    <h2>Customers</h2>
+                    <p>View and manage customer accounts.</p>
+                </div>
+
+                <div class="admin-panel">
+
+                    <div class="empty-state">
+                        <div class="empty-icon">♙</div>
+                        <h3>No customers yet</h3>
+                        <p>Customer accounts will appear here.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ORDERS -->
+            <section class="admin-section" id="orders">
+
+                <div class="section-intro">
+                    <h2>Orders</h2>
+                    <p>Monitor orders placed across the marketplace.</p>
+                </div>
+
+                <div class="admin-panel">
+
+                    <div class="empty-state">
+                        <div class="empty-icon">▧</div>
+                        <h3>No orders yet</h3>
+                        <p>Customer orders will appear here.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DELIVERIES -->
+            <section class="admin-section" id="deliveries">
+
+                <div class="section-intro">
+                    <h2>Delivery Management</h2>
+                    <p>Monitor collections, transportation and deliveries.</p>
+                </div>
+
+                <div class="admin-panel">
+
+                    <div class="empty-state">
+                        <div class="empty-icon">⇄</div>
+                        <h3>No deliveries yet</h3>
+                        <p>Delivery information will appear here.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REPORTS -->
+            <section class="admin-section" id="reports">
+
+                <div class="section-intro">
+                    <h2>Reports and Analytics</h2>
+                    <p>Monitor the performance of Natant Shield Limited.</p>
+                </div>
+
+                <div class="admin-panel">
+
+                    <div class="empty-state">
+                        <div class="empty-icon">▥</div>
+                        <h3>No reports available</h3>
+                        <p>Marketplace reports will appear here.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SETTINGS -->
+            
+            
+<!-- SETTINGS -->
+<section class="admin-section" id="settings">
+
+    <div class="section-intro">
+        <h2>Administrator Settings</h2>
+        <p>Manage development tools and platform preferences.</p>
+    </div>
+
+    <div class="admin-panel">
+
+        <h3>Development Tools</h3>
+
+        <p>
+            Temporary tools for testing Natant Shield Limited
+            during development.
+        </p>
+
+        <div class="development-reset-card">
+
+            <div>
+                <h3>Reset Marketplace Data</h3>
+
+                <p>
+                    Delete all test data, including sellers,
+                    applications, shops, products, customers,
+                    orders and activity records.
+                </p>
+
+                <small>
+                    This action cannot be undone. Your project
+                    files will not be deleted.
+                </small>
+            </div>
+
+            <button
+                type="button"
+                id="resetMarketplaceData"
+                class="reject-application-button"
+            >
+                Delete All Marketplace Data
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+            <!-- APPLICATION REVIEW MODAL -->
+            <div class="admin-modal" id="applicationReviewModal" aria-hidden="true">
+z                <div class="admin-modal-content">
+
+                    <div class="modal-header">
+
+                        <div>
+                            <h2>Seller Application Review</h2>
+                            <p>Examine the information supplied by this seller.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="modal-close"
+                            id="closeApplicationModal"
+                            aria-label="Close application review"
+                        >
+                            &times;
+                        </button>
+
+                    </div>
+
+
+                    <div class="application-review-body">
+
+                        <!-- SELLER DETAILS -->
+                        <div class="review-details">
+
+                            <div class="review-section-heading">
+                                <h3>Seller Information</h3>
+                            </div>
+
+                            <div class="review-information-grid">
+
+                                <div class="review-information">
+                                    <span>Full Name</span>
+                                    <strong id="reviewSellerName">Not available</strong>
+                                </div>
+
+                                <div class="review-information">
+                                    <span>Email Address</span>
+                                    <strong id="reviewSellerEmail">Not available</strong>
+                                </div>
+
+                                <div class="review-information">
+                                    <span>Phone Number</span>
+                                    <strong id="reviewSellerPhone">Not available</strong>
+                                </div>
+
+                            </div>
+
+
+                            <div class="review-section-heading">
+                                <h3>Shop Information</h3>
+                            </div>
+
+                            <div class="review-information-grid">
+
+                                <div class="review-information">
+                                    <span>Shop Name</span>
+                                    <strong id="reviewShopName">Not available</strong>
+                                </div>
+
+                                <div class="review-information">
+                                    <span>State</span>
+                                    <strong id="reviewShopState">Not available</strong>
+                                </div>
+
+                                <div class="review-information">
+                                    <span>City</span>
+                                    <strong id="reviewShopCity">Not available</strong>
+                                </div>
+
+                                <div class="review-information full-width">
+                                    <span>Shop Address</span>
+                                    <strong id="reviewShopAddress">Not available</strong>
+                                </div>
+
+                                <div class="review-information full-width">
+                                    <span>Shop Description</span>
+                                    <strong id="reviewShopDescription">Not available</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SHOP PHOTOGRAPH -->
+                        <div class="review-photo-section">
+
+                            <div class="review-section-heading">
+                                <h3>Photograph of Actual Shop</h3>
+                                <p>Click the photograph to enlarge it.</p>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="review-photo-button"
+                                id="enlargeShopPhoto"
+                                aria-label="Enlarge shop photograph"
+                            >
+                                <img
+                                    src=""
+                                    id="reviewShopPhoto"
+                                    alt="Seller's shop photograph"
+                                >
+                                <span>Click to enlarge</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REVIEW ACTIONS -->
+                    <div class="review-actions">
+
+                        <button type="button" class="request-info-button" id="requestMoreInformation">
+                            Request More Information
+                        </button>
+
+                        <button type="button" class="reject-application-button" id="rejectApplication">
+                            Reject Application
+                        </button>
+
+                        <button type="button" class="approve-application-button" id="approveApplication">
+                            Approve Shop
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ENLARGED PHOTOGRAPH MODAL -->
+            <div class="photo-modal" id="shopPhotoModal" aria-hidden="true">
+
+                <button
+                    type="button"
+                    class="photo-modal-close"
+                    id="closeShopPhotoModal"
+                    aria-label="Close enlarged photograph"
+                >
+                    &times;
+                </button>
+
+                <img
+                    src=""
+                    id="enlargedShopPhoto"
+                    alt="Enlarged photograph of seller's shop"
+                >
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="admin-footer">
+
+                <p>
+                    © <span id="adminYear"></span>
+                    Natant Shield Limited. All rights reserved.
+                </p>
+
+                <span>Administrator Control Centre</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="../Shared/data.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

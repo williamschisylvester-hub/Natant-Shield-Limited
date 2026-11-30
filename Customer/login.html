@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Login | Natant Shield Limited</title>
+
+    <link rel="stylesheet" href="customer.css">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <!-- LOGO -->
+
+            <a href="../index.html" class="auth-logo">
+                <img
+                    src="../Assets/logo.png"
+                    alt="Natant Shield Limited Logo"
+                >
+            </a>
+
+            <!-- HEADING -->
+
+            <div class="auth-heading">
+
+                <h1>Welcome Back!</h1>
+
+                <p>
+                    Sign in to your Natant Shield customer account
+                    to continue shopping.
+                </p>
+
+            </div>
+
+            <!-- LOGIN FORM -->
+
+            <form id="customerLoginForm">
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="loginEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+                <!-- FEEDBACK MESSAGE -->
+
+                <div
+                    id="loginMessage"
+                    class="form-message"
+                    role="alert"
+                    aria-live="polite"
+                ></div>
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    id="customerLoginButton"
+                >
+                    Sign In
+                </button>
+
+            </form>
+
+            <!-- REGISTER LINK -->
+
+            <div class="auth-footer">
+
+                <p>
+                    Don't have an account?
+                    <a href="register.html">
+                        Create an Account
+                    </a>
+                </p>
+
+                <p>
+                    <a href="../index.html">
+                        Back to Homepage
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

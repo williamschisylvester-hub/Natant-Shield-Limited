@@ -1,0 +1,363 @@
+
+/* =========================================
+   NATANT SHIELD LIMITED
+   CUSTOMER PORTAL STYLES
+========================================= */
+
+:root {
+    --primary: #102A24;
+    --secondary: #247653;
+    --secondary-dark: #195C40;
+    --gold: #D6A75D;
+    --background: #F5F6F2;
+    --white: #FFFFFF;
+    --text: #26332D;
+    --muted: #718078;
+    --border: #DCE3DD;
+    --danger: #C0392B;
+    --success: #247653;
+    --shadow: 0 12px 35px rgba(16, 42, 36, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   REGISTRATION CONTAINER
+========================================= */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 650px;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(16, 42, 36, 0.06);
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.auth-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.auth-logo img {
+    width: 110px;
+    height: 90px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.auth-logo img:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-heading h1 {
+    color: var(--primary);
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.auth-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   FORM LAYOUT
+========================================= */
+
+#customerRegistrationForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #FCFDFC;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+}
+
+.form-group input,
+.form-group select {
+    min-height: 47px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--secondary);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(36, 118, 83, 0.12);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #A3ADA6;
+}
+
+
+/* =========================================
+   TERMS AND CONDITIONS
+========================================= */
+
+.terms-group {
+    margin-top: 2px;
+}
+
+.terms-group label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.terms-group input {
+    margin-top: 3px;
+    accent-color: var(--secondary);
+}
+
+.terms-group a {
+    color: var(--secondary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.terms-group a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   REGISTER BUTTON
+========================================= */
+
+#customerRegisterButton {
+    width: 100%;
+    min-height: 49px;
+    padding: 13px;
+    background: var(--secondary);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+#customerRegisterButton:hover {
+    background: var(--secondary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(36, 118, 83, 0.2);
+}
+
+#customerRegisterButton:active {
+    transform: translateY(0);
+}
+
+#customerRegisterButton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#customerLoginButton{
+    height: 42px;
+
+    padding: 0 17px;
+
+    background: var(--primary);
+    color: var(--white);
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    transition: all 0.3s ease;
+}
+#customerLoginButton:hover {
+  background-color: #3b4534;
+}
+/* =========================================
+   FORM MESSAGES
+========================================= */
+
+.form-message {
+    display: none;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.form-message.success {
+    display: block;
+    background: #E8F5EC;
+    color: var(--success);
+    border: 1px solid #B9DEC5;
+}
+
+.form-message.error {
+    display: block;
+    background: #FCECEB;
+    color: var(--danger);
+    border: 1px solid #F2C4C0;
+}
+
+
+/* =========================================
+   AUTHENTICATION FOOTER
+========================================= */
+
+.auth-footer {
+    text-align: center;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.auth-footer p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.auth-footer a {
+    color: var(--secondary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.back-home {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .auth-container {
+        padding: 20px 12px;
+        align-items: flex-start;
+    }
+
+    .auth-card {
+        padding: 25px 18px;
+        border-radius: 12px;
+    }
+
+    .auth-heading h1 {
+        font-size: 23px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .auth-logo img {
+        width: 95px;
+        height: 75px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .auth-card {
+        padding: 22px 14px;
+    }
+
+    .auth-heading h1 {
+        font-size: 21px;
+    }
+
+}

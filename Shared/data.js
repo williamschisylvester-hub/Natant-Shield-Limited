@@ -1,7 +1,7 @@
 
 /* =========================================
    NATANT SHIELD LIMITED
-   SHARED MARKETPLACE DATA
+   SHARED MARKETPLACE DATA AND STORAGE
 ========================================= */
 
 
@@ -12,20 +12,23 @@
 window.NATANT = {
 
     name: "Natant Shield Limited",
-
     country: "Nigeria",
-
     currency: "NGN",
-
     currencySymbol: "₦",
-
-    version: "1.0.0"
+    version: "1.1.0"
 
 };
 
 
 /* =========================================
-   2. NIGERIAN STATES AND FCT
+   2. STORAGE CONFIGURATION
+========================================= */
+
+window.NATANT_STORAGE_KEY = "natantShieldMarketplaceData";
+
+
+/* =========================================
+   3. NIGERIAN STATES AND FCT
 ========================================= */
 
 window.NATANT_STATES = [
@@ -72,7 +75,7 @@ window.NATANT_STATES = [
 
 
 /* =========================================
-   3. FOOD CATEGORIES
+   4. FOOD CATEGORIES
 ========================================= */
 
 window.NATANT_CATEGORIES = [
@@ -130,127 +133,73 @@ window.NATANT_CATEGORIES = [
 
 
 /* =========================================
-   4. PRODUCT TYPES
+   5. PRODUCT TYPES
 ========================================= */
 
 window.NATANT_PRODUCT_TYPES = {
 
     RAW: "raw",
-
     READY_TO_EAT: "ready-to-eat"
 
 };
 
 
 /* =========================================
-   5. PRODUCT STATUS
+   6. PRODUCT STATUS
 ========================================= */
 
 window.NATANT_PRODUCT_STATUS = {
 
     ACTIVE: "active",
-
     INACTIVE: "inactive",
-
     PENDING: "pending-approval",
-
     REJECTED: "rejected"
 
 };
 
 
 /* =========================================
-   6. SHOP STATUS
+   7. SHOP STATUS
 ========================================= */
 
 window.NATANT_SHOP_STATUS = {
 
     PENDING: "pending-approval",
-
     APPROVED: "approved",
-
     REJECTED: "rejected",
-
     SUSPENDED: "suspended",
-
     REVOKED: "revoked"
 
 };
 
 
 /* =========================================
-   7. SELLER DATA
+   8. APPLICATION STATUS
 ========================================= */
 
-/*
-    Each seller will eventually have:
+window.NATANT_APPLICATION_STATUS = {
 
-    - Unique seller ID
-    - Seller's name
-    - Shop name
-    - Phone number
-    - State
-    - City
-    - Actual shop photograph
-    - Verification status
-    - Administrator approval
+    PENDING: "pending",
+    APPROVED: "approved",
+    REJECTED: "rejected",
+    MORE_INFORMATION: "more-information-required"
 
-    A seller's shop must be approved before
-    it can become visible to customers.
-*/
+};
+
+
+/* =========================================
+   9. INITIAL MARKETPLACE DATA
+========================================= */
 
 window.NATANT_SELLERS = [];
-
-
-/* =========================================
-   8. SHOP DATA
-========================================= */
-
-/*
-    Each shop will eventually contain:
-
-    - Unique shop ID
-    - Seller ID
-    - Shop name
-    - Shop description
-    - Shop photograph
-    - State
-    - City
-    - Full shop address
-    - Approval status
-
-    Only approved shops should appear
-    in the public marketplace.
-*/
-
 window.NATANT_SHOPS = [];
-
-
-/* =========================================
-   9. PRODUCT DATA
-========================================= */
-
-/*
-    Each product will eventually contain:
-
-    - Product ID
-    - Shop ID
-    - Seller ID
-    - Product name
-    - Product description
-    - Category
-    - Product type
-    - Price
-    - Available quantity
-    - Product photographs
-    - Seller location
-    - Product approval status
-
-    Products from unapproved shops must
-    never appear in the marketplace.
-*/
-
 window.NATANT_PRODUCTS = [];
+
+window.NATANT_APPLICATIONS = [];
+window.NATANT_ACTIVITY_LOG = [];
+
+window.NATANT_CUSTOMERS = [];
+window.NATANT_ORDERS = [];
 
 
 /* =========================================
@@ -260,13 +209,9 @@ window.NATANT_PRODUCTS = [];
 window.NATANT_CUSTOMER_LOCATION = {
 
     state: "",
-
     city: "",
-
     latitude: null,
-
     longitude: null,
-
     manuallySelected: false
 
 };
@@ -276,30 +221,11 @@ window.NATANT_CUSTOMER_LOCATION = {
    11. PRODUCT VISIBILITY RULES
 ========================================= */
 
-/*
-    RAW FOODSTUFFS:
-
-    Raw foodstuffs may be displayed to
-    customers in other Nigerian states.
-
-    Delivery availability and delivery cost
-    will be checked separately.
-
-    READY-TO-EAT FOODS:
-
-    Ready-to-eat meals should only be
-    displayed when the seller's state matches
-    the customer's selected delivery state.
-
-    An approved shop is also required.
-*/
-
 window.NATANT_VISIBILITY_RULES = {
 
     rawFood: {
 
         allowInterstate: true,
-
         requiresSameState: false
 
     },
@@ -307,13 +233,11 @@ window.NATANT_VISIBILITY_RULES = {
     readyToEat: {
 
         allowInterstate: false,
-
         requiresSameState: true
 
     },
 
     requireApprovedShop: true,
-
     requireActiveProduct: true
 
 };
@@ -326,17 +250,11 @@ window.NATANT_VISIBILITY_RULES = {
 window.NATANT_ORDER_STATUS = {
 
     PENDING: "pending",
-
     CONFIRMED: "confirmed",
-
     PROCESSING: "processing",
-
     READY_FOR_PICKUP: "ready-for-pickup",
-
     IN_TRANSIT: "in-transit",
-
     DELIVERED: "delivered",
-
     CANCELLED: "cancelled"
 
 };
@@ -346,24 +264,367 @@ window.NATANT_ORDER_STATUS = {
    13. DELIVERY INFORMATION
 ========================================= */
 
-/*
-    Delivery pricing will be connected later.
-
-    We will not invent or charge customers
-    an unapproved delivery rate.
-*/
-
 window.NATANT_DELIVERY = {
 
     pricingMethod: "pending-configuration",
-
     measurementRequired: true,
-
     driverMeasurement: true,
-
     oversizedParcelRequiresQuote: true
 
 };
+
+
+/* =========================================
+   14. DEFAULT STORAGE STRUCTURE
+========================================= */
+
+window.NATANT_DEFAULT_DATA = {
+
+    sellers: [],
+    shops: [],
+    products: [],
+    applications: [],
+    activityLog: [],
+    customers: [],
+    orders: [],
+
+    counters: {
+
+        nextShopNumber: 1,
+        nextSellerNumber: 1,
+        nextApplicationNumber: 1,
+        nextCustomerNumber: 1
+
+    }
+
+};
+
+
+/* =========================================
+   15. LOAD MARKETPLACE STORAGE
+========================================= */
+
+window.NATANT_STORAGE = {
+
+    load: function () {
+
+        try {
+
+            const savedData = localStorage.getItem(
+                window.NATANT_STORAGE_KEY
+            );
+
+            if (!savedData) {
+
+                return JSON.parse(
+                    JSON.stringify(window.NATANT_DEFAULT_DATA)
+                );
+
+            }
+
+            const data = JSON.parse(savedData);
+
+            // Ensure all required collections exist.
+            const collections = [
+                "sellers",
+                "shops",
+                "products",
+                "applications",
+                "activityLog",
+                "customers",
+                "orders"
+            ];
+
+            collections.forEach(collection => {
+
+                if (!Array.isArray(data[collection])) {
+                    data[collection] = [];
+                }
+
+            });
+
+
+            // Ensure counters exist.
+            if (!data.counters || typeof data.counters !== "object") {
+
+                data.counters = {
+                    nextShopNumber: 1,
+                    nextSellerNumber: 1,
+                    nextApplicationNumber: 1,
+                    nextCustomerNumber: 1
+                };
+
+            }
+
+
+            if (!Number.isInteger(data.counters.nextShopNumber)) {
+                data.counters.nextShopNumber = 1;
+            }
+
+            if (!Number.isInteger(data.counters.nextSellerNumber)) {
+                data.counters.nextSellerNumber = 1;
+            }
+
+            if (!Number.isInteger(data.counters.nextApplicationNumber)) {
+                data.counters.nextApplicationNumber = 1;
+            }
+
+            // Ensure the customer ID counter exists.
+            if (!Number.isInteger(data.counters.nextCustomerNumber)) {
+                data.counters.nextCustomerNumber = 1;
+            }
+
+            return data;
+
+        } catch (error) {
+
+            console.error(
+                "Natant Shield storage could not be loaded:",
+                error
+            );
+
+            return JSON.parse(
+                JSON.stringify(window.NATANT_DEFAULT_DATA)
+            );
+
+        }
+
+    },
+
+
+    /* =====================================
+       16. SAVE MARKETPLACE STORAGE
+    ===================================== */
+
+    save: function (data) {
+
+        try {
+
+            localStorage.setItem(
+                window.NATANT_STORAGE_KEY,
+                JSON.stringify(data)
+            );
+
+            return true;
+
+        } catch (error) {
+
+            console.error(
+                "Natant Shield storage could not be saved:",
+                error
+            );
+
+            return false;
+
+        }
+
+    },
+
+
+    /* =====================================
+       17. REFRESH GLOBAL MARKETPLACE DATA
+    ===================================== */
+
+    sync: function () {
+
+        const data = this.load();
+
+        window.NATANT_SELLERS = data.sellers;
+        window.NATANT_SHOPS = data.shops;
+        window.NATANT_PRODUCTS = data.products;
+
+        window.NATANT_APPLICATIONS = data.applications;
+        window.NATANT_ACTIVITY_LOG = data.activityLog;
+
+        window.NATANT_CUSTOMERS = data.customers;
+        window.NATANT_ORDERS = data.orders;
+
+        return data;
+
+    },
+
+
+    /* =====================================
+       18. SAVE CURRENT GLOBAL DATA
+    ===================================== */
+
+    saveCurrent: function () {
+
+        const data = this.load();
+
+        data.sellers = window.NATANT_SELLERS;
+        data.shops = window.NATANT_SHOPS;
+        data.products = window.NATANT_PRODUCTS;
+
+        data.applications = window.NATANT_APPLICATIONS;
+        data.activityLog = window.NATANT_ACTIVITY_LOG;
+
+        data.customers = window.NATANT_CUSTOMERS;
+        data.orders = window.NATANT_ORDERS;
+
+        return this.save(data);
+
+    },
+
+
+    /* =====================================
+       19. GENERATE APPLICATION REFERENCE
+    ===================================== */
+
+    generateApplicationId: function () {
+
+        const data = this.load();
+
+        const number = data.counters.nextApplicationNumber;
+
+        data.counters.nextApplicationNumber++;
+
+        const saved = this.save(data);
+
+        if (!saved) {
+            return null;
+        }
+
+        return "NSA-" + String(number).padStart(6, "0");
+
+    },
+
+
+    /* =====================================
+       20. GENERATE SELLER REFERENCE
+    ===================================== */
+
+    generateSellerId: function () {
+
+        const data = this.load();
+
+        const number = data.counters.nextSellerNumber;
+
+        data.counters.nextSellerNumber++;
+
+        const saved = this.save(data);
+
+        if (!saved) {
+            return null;
+        }
+
+        return "NSS-" + String(number).padStart(6, "0");
+
+    },
+
+
+    /* =====================================
+       21. GENERATE CUSTOMER REFERENCE
+    ===================================== */
+
+    generateCustomerId: function () {
+
+        const data = this.load();
+
+        const number = data.counters.nextCustomerNumber;
+
+        data.counters.nextCustomerNumber++;
+
+        const saved = this.save(data);
+
+        if (!saved) {
+            return null;
+        }
+
+        return "NSC-" + String(number).padStart(6, "0");
+
+    },
+
+
+    /* =====================================
+       22. GENERATE UNIQUE SHOP CODE
+    ===================================== */
+
+    generateShopId: function () {
+
+        const data = this.load();
+
+        const number = data.counters.nextShopNumber;
+
+        data.counters.nextShopNumber++;
+
+        const saved = this.save(data);
+
+        if (!saved) {
+            return null;
+        }
+
+        return "NS-" + String(number).padStart(6, "0");
+
+    },
+
+
+    /* =====================================
+       23. RECORD ADMINISTRATOR ACTIVITY
+    ===================================== */
+
+    recordActivity: function (action, details, shopId = null) {
+
+        const data = this.load();
+
+        const activity = {
+
+            id: "ACT-" + Date.now() + "-" +
+                Math.random().toString(36).slice(2, 8),
+
+            action: action,
+
+            details: details,
+
+            shopId: shopId,
+
+            date: new Date().toISOString()
+
+        };
+
+        data.activityLog.unshift(activity);
+
+        // Keep the most recent 500 activity records.
+        data.activityLog = data.activityLog.slice(0, 500);
+
+        const saved = this.save(data);
+
+        if (saved) {
+            window.NATANT_ACTIVITY_LOG = data.activityLog;
+        }
+
+        return saved;
+
+    }
+
+};
+
+
+/* =========================================
+   24. INITIALIZE SHARED DATA
+========================================= */
+
+window.NATANT_STORAGE.sync();
+
+
+/* =========================================
+   25. SYNCHRONIZE OTHER OPEN TABS
+========================================= */
+
+window.addEventListener("storage", function (event) {
+
+    if (event.key === window.NATANT_STORAGE_KEY) {
+
+        window.NATANT_STORAGE.sync();
+
+        // Notify the current page that marketplace data changed.
+        window.dispatchEvent(
+            new CustomEvent("natantDataUpdated")
+        );
+
+    }
+
+});
 
 
 /* =========================================
